@@ -21,7 +21,8 @@ st.set_page_config(
 # ---------------------------------------------------------
 # 2. Custom styling
 # ---------------------------------------------------------
-
+st.markdown("""
+<style>
 /* Light sage green sidebar */
 
 [data-testid="stSidebar"] {
@@ -103,6 +104,8 @@ st.set_page_config(
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) * {
     color: white;
 }
+</style>
+""", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
