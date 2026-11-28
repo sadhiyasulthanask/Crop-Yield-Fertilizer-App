@@ -337,56 +337,28 @@ if page == "Home":
     col1, col2 = st.columns(2)
 
     with col1:
-
         st.markdown("""
         <div class="feature-card">
             <div class="feature-icon">🌾</div>
             <h3>Crop Yield Prediction</h3>
             <p>
-                Estimate crop yield using agricultural information
-                such as location, crop type, rainfall, temperature
-                and pesticide usage.
+                Estimate crop yield using location, crop type,
+                rainfall, temperature and pesticide usage.
             </p>
         </div>
         """, unsafe_allow_html=True)
 
-        def go_to_crop():
-    st.session_state.selected_page = "Crop Yield Prediction"
-    
-    
-    
-    st.button(
-    "Open Crop Yield Prediction",
-    key="crop_home",
-    use_container_width=True,
-    on_click=go_to_crop
-)
-
     with col2:
-
         st.markdown("""
         <div class="feature-card">
             <div class="feature-icon">🧪</div>
             <h3>Fertilizer Recommendation</h3>
             <p>
                 Explore fertilizer recommendations based on
-                soil conditions, crop type, temperature,
-                humidity and nutrient levels.
+                soil conditions, crop type and nutrient levels.
             </p>
         </div>
         """, unsafe_allow_html=True)
-
-       def go_to_fertilizer():
-    st.session_state.selected_page = "Fertilizer Recommendation"
-
-
-
-st.button(
-    "Open Fertilizer Recommendation",
-    key="fertilizer_home",
-    use_container_width=True,
-    on_click=go_to_fertilizer
-)
 
     st.markdown("""
     <div style="
@@ -398,11 +370,11 @@ st.button(
     ">
         <b>Using AgriSense</b>
         <p style="margin-bottom:0;">
-            Select an application from the sidebar to enter
-            agricultural details and view its prediction.
+            Select an application from the sidebar to get started.
         </p>
     </div>
     """, unsafe_allow_html=True)
+
 
 
 # ---------------------------------------------------------
