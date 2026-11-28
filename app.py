@@ -447,6 +447,7 @@ def show_page_intro(kicker, heading, description):
 if page == "Home":
 
     show_hero(
+        "MACHINE LEARNING IN AGRICULTURE",
         "A clearer view of your crop data.",
         "Explore crop yield estimates and fertilizer category predictions "
         "through one simple agricultural analytics application.",
