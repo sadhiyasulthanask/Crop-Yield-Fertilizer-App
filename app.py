@@ -364,16 +364,17 @@ def make_download(data, filename):
     )
 
 
+
 # =========================================================
 # 5. SIDEBAR NAVIGATION
 # =========================================================
 
-PAGES = [
-    "Home",
-    "Crop Yield Prediction",
-    "Fertilizer Recommendation",
-    "About the Models"
-]
+PAGE_OPTIONS = {
+    "🏠  Home": "Home",
+    "🌾  Crop Yield Prediction": "Crop Yield Prediction",
+    "🧪  Fertilizer Recommendation": "Fertilizer Recommendation",
+    "📊  About the Models": "About the Models"
+}
 
 with st.sidebar:
 
@@ -386,15 +387,18 @@ with st.sidebar:
 
     st.markdown("---")
 
-    page = st.radio(
-        "EXPLORE",
-        PAGES,
+    selected_option = st.radio(
+        "NAVIGATION",
+        list(PAGE_OPTIONS.keys()),
         index=0
     )
 
+    page = PAGE_OPTIONS[selected_option]
+
     st.markdown("---")
 
-    st.caption("An educational machine learning application")
+    st.caption("Smart Agriculture Platform")
+
 
 
 # =========================================================
