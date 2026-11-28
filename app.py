@@ -91,20 +91,37 @@ st.markdown("""
     color: #294b35;
 }
 
+/* Clean text-style sidebar navigation */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 6px;
+}
+
 [data-testid="stSidebar"] [role="radiogroup"] label {
-    padding: 11px;
-    border-radius: 10px;
-    font-weight: 600;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
 }
 
+/* Hide radio circles */
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
+    display: none !important;
+}
+
+/* Hover effect */
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background: #dce5d3;
+    background: #dce5d3 !important;
 }
 
-/* Brand */
-
-.brand {
-    padding: 15px 0 22px 0;
+/* Highlight selected page */
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #d5e2cc !important;
+    font-weight: 700;
 }
 
 .brand h2 {
