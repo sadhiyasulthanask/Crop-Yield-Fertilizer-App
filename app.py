@@ -26,7 +26,6 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @st.cache_resource
 def load_models():
-
     crop_model = joblib.load(
         os.path.join(BASE_DIR, "crop_yield_model_compressed.pkl")
     )
@@ -45,6 +44,7 @@ def load_models():
 
     return crop_model, crop_features, crop_options, fertilizer_model
 
+
 try:
     (
         crop_model,
@@ -59,6 +59,206 @@ except Exception as error:
     st.stop()
 
 
+# =========================================================
+# 3. NATURE-INSPIRED DESIGN
+# =========================================================
+
+st.markdown("""
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+.stApp {
+    background: #f7f6ed;
+    color: #263d2d;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Main content */
+
+.block-container {
+    max-width: 1150px;
+    padding: 1.2rem 2rem 1.5rem 2rem;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background: #e9eddf;
+    border-right: 1px solid #d8dfcd;
+    min-width: 210px;
+    max-width: 210px;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding: 1rem 0.8rem;
+}
+
+[data-testid="stSidebar"] * {
+    color: #294b35;
+}
+
+/* Sidebar navigation without radio circles */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 6px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    display: flex;
+    align-items: center;
+    padding: 9px 12px;
+    border: none !important;
+    border-radius: 8px;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Hide radio indicators */
+
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
+    display: none !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] input[type="radio"] {
+    display: none !important;
+}
+
+/* Sidebar hover and selected item */
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #dce5d3 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #d5e2cc !important;
+    font-weight: 700;
+}
+
+/* Brand */
+
+.brand {
+    padding: 15px 0 22px 0;
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    color: #315c3b;
+    font-size: 28px;
+    margin: 0;
+}
+
+.brand p {
+    color: #72816a;
+    font-size: 12px;
+    margin: 2px 0 0 0;
+    letter-spacing: 1px;
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(120deg, #284d35, #53784d);
+    padding: 32px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    color: white;
+}
+
+.hero .eyebrow {
+    color: #d6e5c8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #edf2e6;
+    font-size: 14px;
+    max-width: 700px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Section headings */
+
+.section-title {
+    color: #315c3b;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+.section-caption {
+    color: #75816e;
+    font-size: 13px;
+    margin-top: -6px;
+    margin-bottom: 16px;
+}
+
+/* Cards */
+
+.info-card {
+    background: #fffef9;
+    border: 1px solid #e3e6d9;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 160px;
+}
+
+.info-card h3 {
+    color: #315c3b;
+    font-size: 19px;
+    margin: 9px 0;
+}
+
+.info-card p {
+    color: #6d7968;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card-icon {
+    font-size: 26px;
+}
+
+/* Forms */
+
+div[data-testid="stForm"] {
+    background: #fffef9;
+    border: 1px solid #e3e6d9;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+    background: #416b45;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+.stButton > button:hover,
 .stFormSubmitButton > button:hover,
 .stDownloadButton > button:hover {
     background: #294d34;
@@ -71,8 +271,8 @@ except Exception as error:
 [data-testid="stMetric"] {
     background: #fffef9;
     border: 1px solid #e3e6d9;
-    padding: 20px;
-    border-radius: 15px;
+    padding: 15px;
+    border-radius: 13px;
 }
 
 [data-testid="stMetricValue"] {
@@ -92,9 +292,9 @@ except Exception as error:
 .result-card {
     background: #e9efdf;
     border: 1px solid #d6e1ca;
-    border-radius: 17px;
-    padding: 28px;
-    margin-top: 20px;
+    border-radius: 15px;
+    padding: 22px;
+    margin-top: 15px;
     text-align: center;
 }
 
@@ -108,9 +308,9 @@ except Exception as error:
 .result-card .result-value {
     color: #315c3b;
     font-family: 'Playfair Display', serif;
-    font-size: 34px;
+    font-size: 30px;
     font-weight: 700;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 /* Divider */
@@ -118,11 +318,7 @@ except Exception as error:
 hr {
     border-color: #e1e5d8;
 }
-/* Compact main content spacing */
-.block-container {
-    max-width: 1150px;
-    padding: 1.2rem 2rem 1.5rem 2rem;
-}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -132,7 +328,6 @@ hr {
 # =========================================================
 
 def show_hero(eyebrow, heading, description):
-
     st.markdown(f"""
     <div class="hero">
         <div class="eyebrow">{eyebrow}</div>
@@ -143,7 +338,6 @@ def show_hero(eyebrow, heading, description):
 
 
 def section_heading(title, caption=None):
-
     st.markdown(
         f'<div class="section-title">{title}</div>',
         unsafe_allow_html=True
@@ -157,17 +351,12 @@ def section_heading(title, caption=None):
 
 
 def get_options(dictionary, possible_keys, prefix=None):
-
     if isinstance(dictionary, dict):
-
         for key in possible_keys:
-
             if key in dictionary:
-
                 values = dictionary[key]
 
                 if values is not None:
-
                     if isinstance(values, dict):
                         values = list(values.keys())
 
@@ -178,7 +367,6 @@ def get_options(dictionary, possible_keys, prefix=None):
                         return sorted(values)
 
     if prefix:
-
         values = [
             str(feature).replace(prefix, "", 1)
             for feature in crop_features
@@ -192,7 +380,6 @@ def get_options(dictionary, possible_keys, prefix=None):
 
 
 def make_download(data, filename):
-
     csv_data = pd.DataFrame([data]).to_csv(index=False)
 
     st.download_button(
@@ -203,6 +390,10 @@ def make_download(data, filename):
         use_container_width=True
     )
 
+
+# =========================================================
+# 5. SIDEBAR NAVIGATION
+# =========================================================
 
 PAGE_OPTIONS = {
     "🏠  Home": "Home",
@@ -230,6 +421,7 @@ with st.sidebar:
 
     page = PAGE_OPTIONS[selected_option]
 
+
 # =========================================================
 # 6. HOME PAGE
 # =========================================================
@@ -252,7 +444,6 @@ if page == "Home":
     col1, col2 = st.columns(2)
 
     with col1:
-
         st.markdown("""
         <div class="info-card">
             <div class="card-icon">🌾</div>
@@ -265,7 +456,6 @@ if page == "Home":
         """, unsafe_allow_html=True)
 
     with col2:
-
         st.markdown("""
         <div class="info-card">
             <div class="card-icon">🧪</div>
@@ -341,7 +531,6 @@ elif page == "Crop Yield Prediction":
     )
 
     if not areas or not crops:
-
         st.error(
             "Could not identify crop or country options from "
             "crop_options.pkl. Please check the saved options file."
@@ -356,7 +545,6 @@ elif page == "Crop Yield Prediction":
         col1, col2 = st.columns(2)
 
         with col1:
-
             selected_area = st.selectbox(
                 "Country / Area",
                 areas
@@ -373,7 +561,6 @@ elif page == "Crop Yield Prediction":
             )
 
         with col2:
-
             rainfall = st.number_input(
                 "Average rainfall (mm/year)",
                 min_value=0.0,
@@ -404,9 +591,7 @@ elif page == "Crop Yield Prediction":
         )
 
     if submitted:
-
         try:
-
             input_data = pd.DataFrame([{
                 "Area": selected_area,
                 "Item": selected_crop,
@@ -436,8 +621,8 @@ elif page == "Crop Yield Prediction":
                     "The model returned a negative estimate. "
                     "Please review the input values."
                 )
-            else:
 
+            else:
                 st.markdown("---")
 
                 section_heading("Your prediction")
@@ -493,10 +678,7 @@ elif page == "Crop Yield Prediction":
                     "AgriSense_Crop_Yield_Report.csv"
                 )
 
-                
-
         except Exception as error:
-
             st.error("Unable to generate the crop yield prediction.")
             st.code(str(error))
 
@@ -520,16 +702,13 @@ elif page == "Fertilizer Recommendation":
     )
 
     try:
-
         preprocessor = fertilizer_model.named_steps["preprocessor"]
-
         encoder = preprocessor.named_transformers_["cat"]
 
         soil_options = list(encoder.categories_[0])
         crop_type_options = list(encoder.categories_[1])
 
     except Exception as error:
-
         st.error(
             "Unable to read fertilizer categories from the trained model."
         )
@@ -541,7 +720,6 @@ elif page == "Fertilizer Recommendation":
         col1, col2 = st.columns(2)
 
         with col1:
-
             temperature = st.number_input(
                 "Temperature (°C)",
                 min_value=0.0,
@@ -577,7 +755,6 @@ elif page == "Fertilizer Recommendation":
             )
 
         with col2:
-
             nitrogen = st.number_input(
                 "Nitrogen (N)",
                 min_value=0,
@@ -605,9 +782,7 @@ elif page == "Fertilizer Recommendation":
         )
 
     if submitted:
-
         try:
-
             input_data = pd.DataFrame([{
                 "Temperature": temperature,
                 "Humidity": humidity,
@@ -664,10 +839,7 @@ elif page == "Fertilizer Recommendation":
                 "AgriSense_Fertilizer_Report.csv"
             )
 
-            
-
         except Exception as error:
-
             st.error("Unable to generate the fertilizer recommendation.")
             st.code(str(error))
 
@@ -768,10 +940,3 @@ elif page == "About the Models":
         </p>
     </div>
     """, unsafe_allow_html=True)
-
-
-    
-    
-
- 
-
