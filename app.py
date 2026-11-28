@@ -448,16 +448,6 @@ def show_page_intro(kicker, heading, description):
     )
 
 
-def show_footer():
-
-    st.markdown(
-        """
-        <div class="footer">
-            AgriSense · Crop Yield Prediction & Fertilizer Analytics
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 
 # ---------------------------------------------------------
@@ -530,18 +520,7 @@ if page == "Home":
             args=("Fertilizer Recommendation",),
         )
 
-    st.markdown(
-        """
-        <div class="info-strip">
-            <strong>About this project:</strong> The application uses
-            machine learning models trained on agricultural datasets.
-            The results are intended for learning and exploration, not as
-            guaranteed crop-yield outcomes or scientifically validated
-            fertilizer prescriptions.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+  
 
 
 # ---------------------------------------------------------
