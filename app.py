@@ -819,26 +819,8 @@ elif page == "Fertilizer Recommendation":
                 value=str(prediction[0]),
             )
 
-        with result_col2:
-
-            st.markdown(
-                """
-                <div class="info-strip" style="margin-top:0;">
-                    This is an educational machine learning prediction
-                    based on a small dataset. It is not a validated
-                    fertilizer prescription. Confirm fertilizer needs
-                    through soil testing and local agricultural advice.
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-
-# ---------------------------------------------------------
-# 9. Footer
-# ---------------------------------------------------------
-
-show_footer()
+    
+    
 
  
 
