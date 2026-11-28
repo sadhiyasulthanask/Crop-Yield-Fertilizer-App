@@ -1,6 +1,6 @@
 
-import os
 
+import os
 import joblib
 import pandas as pd
 import streamlit as st
@@ -11,7 +11,7 @@ import streamlit as st
 # ---------------------------------------------------------
 
 st.set_page_config(
-    page_title="AgriSense | Crop & Fertilizer Analytics",
+    page_title="AgriSense | Agricultural Analytics",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -19,14 +19,66 @@ st.set_page_config(
 
 
 # ---------------------------------------------------------
-# 2. Custom styling
+# 2. Load saved models and files
 # ---------------------------------------------------------
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+@st.cache_resource
+def load_files():
+
+    crop_model = joblib.load(
+        os.path.join(BASE_DIR, "crop_yield_model_compressed.pkl")
+    )
+
+    crop_features = joblib.load(
+        os.path.join(BASE_DIR, "crop_features.pkl")
+    )
+
+    crop_options = joblib.load(
+        os.path.join(BASE_DIR, "crop_options.pkl")
+    )
+
+    fertilizer_model = joblib.load(
+        os.path.join(BASE_DIR, "fertilizer_model.pkl")
+    )
+
+    return (
+        crop_model,
+        crop_features,
+        crop_options,
+        fertilizer_model,
+    )
+
+
+crop_model, crop_features, crop_options, fertilizer_model = load_files()
+
+
+# ---------------------------------------------------------
+# 3. Custom styling
+# ---------------------------------------------------------
+
 st.markdown("""
 <style>
-/* Light sage green sidebar */
+
+.stApp {
+    background-color: #f7f9f5;
+    color: #243b2d;
+}
+
+/* Main content */
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1200px;
+}
+
+/* Sidebar */
 
 [data-testid="stSidebar"] {
-    background: #e8efe7;
+    background-color: #e8efe7;
     border-right: 1px solid #d5e1d3;
 }
 
@@ -38,52 +90,6 @@ st.markdown("""
     color: #526b58;
 }
 
-/* Brand section */
-
-.brand-mark {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 5px 25px 5px;
-}
-
-.brand-icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 13px;
-    background: #173f35;
-    color: white;
-    font-size: 23px;
-}
-
-.brand-name {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #173f35;
-}
-
-.brand-caption {
-    color: #66816c;
-    font-size: 0.75rem;
-}
-
-/* Navigation */
-
-[data-testid="stSidebar"] [data-testid="stRadio"] > label {
-    color: #66816c;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] {
-    gap: 8px;
-}
-
 [data-testid="stSidebar"] [role="radiogroup"] label {
     padding: 10px 12px;
     border-radius: 10px;
@@ -91,82 +97,198 @@ st.markdown("""
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background: #dce8da;
+    background-color: #dce8da;
 }
 
-/* Selected navigation item */
-
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-    background: #173f35;
+    background-color: #173f35;
     color: white;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) * {
     color: white;
 }
+
+/* Brand */
+
+.brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0 22px 0;
+}
+
+.brand-icon {
+    background-color: #173f35;
+    color: white;
+    font-size: 25px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+}
+
+.brand-name {
+    color: #173f35;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-caption {
+    color: #66816c;
+    font-size: 12px;
+}
+
+/* Hero section */
+
+.hero {
+    background: linear-gradient(120deg, #173f35, #376b50);
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.hero-label {
+    color: #c9e1c8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #e3eee1;
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+/* Feature cards */
+
+.feature-card {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #e1e9df;
+    border-radius: 15px;
+    min-height: 190px;
+}
+
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: #173f35;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #64756a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Section headings */
+
+.section-heading {
+    color: #173f35;
+    font-size: 25px;
+    font-weight: 750;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* Form containers */
+
+div[data-testid="stForm"] {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #e1e9df;
+    border-radius: 15px;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background-color: #245a43;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 20px;
+    font-weight: 650;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background-color: #173f35;
+    color: white;
+    border: none;
+}
+
+/* Metrics */
+
+[data-testid="stMetric"] {
+    background-color: white;
+    padding: 18px;
+    border: 1px solid #e1e9df;
+    border-radius: 12px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #245a43;
+}
+
+/* Input labels */
+
+.stTextInput label,
+.stNumberInput label,
+.stSelectbox label {
+    color: #294b38;
+    font-weight: 600;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
-# 3. Load the saved machine learning files
-# ---------------------------------------------------------
-
-@st.cache_resource
-def load_models():
-
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-
-    crop_model = joblib.load(
-        os.path.join(base_dir, "crop_yield_model_compressed.pkl")
-    )
-
-    crop_features = joblib.load(
-        os.path.join(base_dir, "crop_features.pkl")
-    )
-
-    crop_options = joblib.load(
-        os.path.join(base_dir, "crop_options.pkl")
-    )
-
-    fertilizer_model = joblib.load(
-        os.path.join(base_dir, "fertilizer_model.pkl")
-    )
-
-    return crop_model, crop_features, crop_options, fertilizer_model
-
-
-crop_model, crop_features, crop_options, fertilizer_model = load_models()
-
-
-# ---------------------------------------------------------
 # 4. Sidebar navigation
 # ---------------------------------------------------------
-PAGES = ["Home", "Crop Yield Prediction", "Fertilizer Recommendation"]
+
+PAGES = [
+    "Home",
+    "Crop Yield Prediction",
+    "Fertilizer Recommendation",
+]
+
 with st.sidebar:
 
-    st.markdown(
-        """
-        <div class="brand-mark">
-            <div class="brand-icon">🌱</div>
-            <div>
-                <div class="brand-name">AgriSense</div>
-                <div class="brand-caption">Agricultural Analytics</div>
-            </div>
+    st.markdown("""
+    <div class="brand-mark">
+        <div class="brand-icon">🌱</div>
+        <div>
+            <div class="brand-name">AgriSense</div>
+            <div class="brand-caption">Agricultural Analytics</div>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.markdown(
-        """
-        <div style="
-            border-top: 1px solid #d5e1d3;
-            margin-bottom: 20px;
-        "></div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown("""
+    <div style="
+        border-top: 1px solid #d5e1d3;
+        margin-bottom: 20px;
+    "></div>
+    """, unsafe_allow_html=True)
 
     if "selected_page" not in st.session_state:
         st.session_state.selected_page = "Home"
@@ -178,8 +300,6 @@ with st.sidebar:
         label_visibility="visible",
     )
 
-    
-
 
 # ---------------------------------------------------------
 # 5. Reusable page elements
@@ -187,30 +307,13 @@ with st.sidebar:
 
 def show_hero(eyebrow, heading, description):
 
-    st.markdown(
-        f"""
-        <div class="hero">
-            <div class="hero-eyebrow">{eyebrow}</div>
-            <h1>{heading}</h1>
-            <p>{description}</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-def show_page_intro(kicker, heading, description):
-
-    st.markdown(
-        f"""
-        <div class="section-kicker">{kicker}</div>
-        <div class="section-heading">{heading}</div>
-        <p class="section-description">{description}</p>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
+    st.markdown(f"""
+    <div class="hero">
+        <div class="hero-label">{eyebrow}</div>
+        <h1>{heading}</h1>
+        <p>{description}</p>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
@@ -220,70 +323,78 @@ def show_page_intro(kicker, heading, description):
 if page == "Home":
 
     show_hero(
-        "MACHINE LEARNING IN AGRICULTURE",
-        "A clearer view of your crop data.",
-        "Explore crop yield estimates and fertilizer category predictions "
-        "through one simple agricultural analytics application.",
+        "SMART AGRICULTURE",
+        "Welcome to AgriSense",
+        "Machine learning applications for crop yield prediction "
+        "and fertilizer recommendation."
     )
 
-    show_page_intro(
-        "EXPLORE THE TOOLS",
-        "What would you like to analyse?",
-        "Choose a module to enter the relevant agricultural details and "
-        "view the result.",
+    st.markdown(
+        '<div class="section-heading">Explore the Applications</div>',
+        unsafe_allow_html=True
     )
 
-    col1, col2 = st.columns(2, gap="large")
+    col1, col2 = st.columns(2)
 
     with col1:
 
-        st.markdown(
-            """
-            <div class="feature-card">
-                <div class="feature-icon">🌾</div>
-                <h3>Crop Yield Prediction</h3>
-                <p>Estimate crop yield using the selected country, crop,
-                year, rainfall, pesticide usage and average temperature.</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">🌾</div>
+            <h3>Crop Yield Prediction</h3>
+            <p>
+                Estimate crop yield using agricultural information
+                such as location, crop type, rainfall, temperature
+                and pesticide usage.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.write("")
-
-        st.button(
-            "Open crop yield module  →",
-            key="open_crop",
-            use_container_width=True,
-            on_click=go_to_page,
-            args=("Crop Yield Prediction",),
-        )
+        if st.button(
+            "Open Crop Yield Prediction",
+            key="crop_home",
+            use_container_width=True
+        ):
+            st.session_state.selected_page = "Crop Yield Prediction"
+            st.rerun()
 
     with col2:
 
-        st.markdown(
-            """
-            <div class="feature-card">
-                <div class="feature-icon">🧪</div>
-                <h3>Fertilizer Recommendation</h3>
-                <p>Predict a fertilizer category from soil type, crop type,
-                temperature, humidity, moisture and nutrient values.</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">🧪</div>
+            <h3>Fertilizer Recommendation</h3>
+            <p>
+                Explore fertilizer recommendations based on
+                soil conditions, crop type, temperature,
+                humidity and nutrient levels.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.write("")
+        if st.button(
+            "Open Fertilizer Recommendation",
+            key="fertilizer_home",
+            use_container_width=True
+        ):
+            st.session_state.selected_page = "Fertilizer Recommendation"
+            st.rerun()
 
-        st.button(
-            "Open fertilizer module  →",
-            key="open_fertilizer",
-            use_container_width=True,
-            on_click=go_to_page,
-            args=("Fertilizer Recommendation",),
-        )
-
-  
+    st.markdown("""
+    <div style="
+        margin-top: 35px;
+        padding: 20px;
+        background: #edf3eb;
+        border-radius: 13px;
+        color: #45634d;
+    ">
+        <b>Using AgriSense</b>
+        <p style="margin-bottom:0;">
+            Select an application from the sidebar to enter
+            agricultural details and view its prediction.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
@@ -295,141 +406,170 @@ elif page == "Crop Yield Prediction":
     show_hero(
         "CROP ANALYSIS",
         "Crop Yield Prediction",
-        "Provide the location, crop and environmental details to estimate "
-        "the expected yield using the trained Random Forest model.",
+        "Enter agricultural details to estimate crop production."
     )
 
-    with st.container():
+    st.markdown(
+        '<div class="section-heading">Agricultural Details</div>',
+        unsafe_allow_html=True
+    )
 
-        st.markdown(
-            '<div class="form-shell">',
-            unsafe_allow_html=True,
+    # Read possible options from crop_options.pkl
+
+    def get_option(keys, prefix=None):
+
+        if isinstance(crop_options, dict):
+
+            for key in keys:
+                if key in crop_options:
+                    values = crop_options[key]
+
+                    if values is not None and len(values) > 0:
+                        return sorted(list(values))
+
+        # Fallback: infer encoded category names from model features
+
+        if prefix:
+            inferred = [
+                str(feature).replace(prefix, "", 1)
+                for feature in crop_features
+                if str(feature).startswith(prefix)
+            ]
+
+            if inferred:
+                return sorted(inferred)
+
+        return []
+
+    areas = get_option(
+        ["areas", "area", "Area", "area_options", "countries"],
+        "Area_"
+    )
+
+    crops = get_option(
+        ["crops", "crop", "items", "Item", "crop_options"],
+        "Item_"
+    )
+
+    years = get_option(
+        ["years", "year", "Year", "year_options"]
+    )
+
+    if not areas or not crops:
+        st.error(
+            "Crop options could not be loaded. "
+            "Please check crop_options.pkl."
         )
+        st.stop()
 
-        st.markdown(
-            '<div class="form-label">Agricultural and environmental details</div>',
-            unsafe_allow_html=True,
-        )
+    if not years:
+        years = list(range(1990, 2014))
 
-        with st.form("crop_prediction_form"):
+    with st.form("crop_form"):
 
-            col1, col2 = st.columns(2, gap="large")
+        col1, col2 = st.columns(2)
 
-            with col1:
+        with col1:
 
-                area = st.selectbox(
-                    "Select Country",
-                    crop_options["areas"],
-                )
-
-                crop = st.selectbox(
-                    "Select Crop",
-                    crop_options["crops"],
-                )
-
-                year = st.number_input(
-                    "Year",
-                    min_value=int(crop_options["year_min"]),
-                    max_value=int(crop_options["year_max"]),
-                    value=int(crop_options["year_max"]),
-                    step=1,
-                )
-
-            with col2:
-
-                rainfall = st.number_input(
-                    "Average Annual Rainfall (mm)",
-                    min_value=float(crop_options["rainfall_min"]),
-                    max_value=float(crop_options["rainfall_max"]),
-                    value=float(
-                        (crop_options["rainfall_min"]
-                         + crop_options["rainfall_max"]) / 2
-                    ),
-                )
-
-                pesticides = st.number_input(
-                    "Pesticides Used (tonnes)",
-                    min_value=float(crop_options["pesticides_min"]),
-                    max_value=float(crop_options["pesticides_max"]),
-                    value=float(
-                        (crop_options["pesticides_min"]
-                         + crop_options["pesticides_max"]) / 2
-                    ),
-                )
-
-                temperature = st.number_input(
-                    "Average Temperature (°C)",
-                    min_value=float(crop_options["temp_min"]),
-                    max_value=float(crop_options["temp_max"]),
-                    value=float(
-                        (crop_options["temp_min"]
-                         + crop_options["temp_max"]) / 2
-                    ),
-                )
-
-            submitted = st.form_submit_button(
-                "Predict Crop Yield",
-                use_container_width=True,
+            selected_area = st.selectbox(
+                "Country / Area",
+                areas
             )
 
-        st.markdown("</div>", unsafe_allow_html=True)
+            selected_crop = st.selectbox(
+                "Crop Type",
+                crops
+            )
+
+            selected_year = st.selectbox(
+                "Year",
+                years
+            )
+
+        with col2:
+
+            rainfall = st.number_input(
+                "Average Rainfall (mm/year)",
+                min_value=0.0,
+                max_value=10000.0,
+                value=1000.0,
+                step=10.0
+            )
+
+            pesticides = st.number_input(
+                "Pesticides Used (tonnes)",
+                min_value=0.0,
+                max_value=1000000.0,
+                value=100.0,
+                step=10.0
+            )
+
+            temperature = st.number_input(
+                "Average Temperature (°C)",
+                min_value=-10.0,
+                max_value=60.0,
+                value=25.0,
+                step=0.5
+            )
+
+        submitted = st.form_submit_button(
+            "Predict Crop Yield",
+            use_container_width=True
+        )
 
     if submitted:
 
-        input_data = pd.DataFrame({
-            "Area": [area],
-            "Item": [crop],
-            "Year": [year],
-            "average_rain_fall_mm_per_year": [rainfall],
-            "pesticides_tonnes": [pesticides],
-            "avg_temp": [temperature],
-        })
+        try:
 
-        input_encoded = pd.get_dummies(
-            input_data,
-            columns=["Area", "Item"],
-            drop_first=True,
-            dtype=int,
-        )
+            input_data = pd.DataFrame([{
+                "Area": selected_area,
+                "Item": selected_crop,
+                "Year": selected_year,
+                "average_rain_fall_mm_per_year": rainfall,
+                "pesticides_tonnes": pesticides,
+                "avg_temp": temperature,
+            }])
 
-        input_encoded = input_encoded.reindex(
-            columns=crop_features,
-            fill_value=0,
-        )
-
-        prediction = crop_model.predict(input_encoded)
-
-        predicted_yield = float(prediction[0])
-
-        st.markdown(
-            '<div class="result-heading">Prediction result</div>',
-            unsafe_allow_html=True,
-        )
-
-        st.success("Crop yield prediction completed.")
-
-        result_col1, result_col2 = st.columns([1, 2], gap="large")
-
-        with result_col1:
-
-            st.metric(
-                label="Predicted Crop Yield",
-                value=f"{predicted_yield:,.2f} hg/ha",
+            input_encoded = pd.get_dummies(
+                input_data,
+                columns=["Area", "Item"],
+                dtype=int
             )
 
-        with result_col2:
-
-            st.markdown(
-                """
-                <div class="info-strip" style="margin-top:0;">
-                    This value is a machine learning estimate based on
-                    the details entered above. Actual crop yield can vary
-                    with field conditions, farming practices, weather and
-                    other factors not represented in the model.
-                </div>
-                """,
-                unsafe_allow_html=True,
+            input_encoded = input_encoded.reindex(
+                columns=crop_features,
+                fill_value=0
             )
+
+            prediction = crop_model.predict(input_encoded)[0]
+
+            st.markdown("---")
+
+            st.success("Crop yield prediction completed!")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.metric(
+                    "Predicted Crop Yield",
+                    f"{prediction:,.2f} hg/ha"
+                )
+
+            with col2:
+                st.metric(
+                    "Equivalent Yield",
+                    f"{prediction / 100:,.2f} tonnes/ha"
+                )
+
+            st.caption(
+                "This is a machine learning estimate based on "
+                "the supplied information and training dataset. "
+                "Actual yields may vary."
+            )
+
+        except Exception as e:
+
+            st.error(f"Prediction failed: {e}")
 
 
 # ---------------------------------------------------------
@@ -441,125 +581,166 @@ elif page == "Fertilizer Recommendation":
     show_hero(
         "SOIL & NUTRIENT ANALYSIS",
         "Fertilizer Recommendation",
-        "Enter the soil, crop and nutrient details to predict a fertilizer "
-        "category using the trained classification model.",
+        "Provide soil and environmental details to obtain "
+        "a model-based fertilizer recommendation."
     )
 
-    encoder = (
-        fertilizer_model.named_steps["preprocessor"]
-        .named_transformers_["cat"]
+    st.markdown(
+        '<div class="section-heading">Enter Soil Details</div>',
+        unsafe_allow_html=True
     )
 
-    soil_options = encoder.categories_[0].tolist()
+    # Extract category options from the trained pipeline
 
-    crop_options_fert = encoder.categories_[1].tolist()
+    try:
 
-    with st.container():
+        preprocessor = fertilizer_model.named_steps["preprocessor"]
 
-        st.markdown(
-            '<div class="form-shell">',
-            unsafe_allow_html=True,
+        categorical_encoder = (
+            preprocessor.named_transformers_["cat"]
         )
 
-        st.markdown(
-            '<div class="form-label">Soil, crop and nutrient details</div>',
-            unsafe_allow_html=True,
-        )
+        soil_options = list(categorical_encoder.categories_[0])
+        crop_type_options = list(categorical_encoder.categories_[1])
 
-        with st.form("fertilizer_prediction_form"):
+    except Exception:
 
-            col1, col2 = st.columns(2, gap="large")
+        soil_options = [
+            "Black", "Clayey", "Loamy", "Red", "Sandy"
+        ]
 
-            with col1:
+        crop_type_options = [
+            "Barley", "Cotton", "Ground Nuts", "Maize",
+            "Millets", "Oil seeds", "Paddy", "Pulses",
+            "Sugarcane", "Tobacco", "Wheat"
+        ]
 
-                temperature = st.number_input(
-                    "Temperature (°C)",
-                    min_value=0.0,
-                    max_value=100.0,
-                    value=25.0,
-                )
+    with st.form("fertilizer_form"):
 
-                humidity = st.number_input(
-                    "Humidity (%)",
-                    min_value=0.0,
-                    max_value=100.0,
-                    value=50.0,
-                )
+        col1, col2 = st.columns(2)
 
-                moisture = st.number_input(
-                    "Soil Moisture",
-                    min_value=0.0,
-                    max_value=100.0,
-                    value=40.0,
-                )
+        with col1:
 
-                soil_type = st.selectbox(
-                    "Soil Type",
-                    soil_options,
-                )
-
-                crop_type = st.selectbox(
-                    "Crop Type",
-                    crop_options_fert,
-                )
-
-            with col2:
-
-                nitrogen = st.number_input(
-                    "Nitrogen (N)",
-                    min_value=0,
-                    value=50,
-                )
-
-                potassium = st.number_input(
-                    "Potassium (K)",
-                    min_value=0,
-                    value=40,
-                )
-
-                phosphorous = st.number_input(
-                    "Phosphorous (P)",
-                    min_value=0,
-                    value=40,
-                )
-
-            submitted = st.form_submit_button(
-                "Predict Fertilizer",
-                use_container_width=True,
+            temperature = st.number_input(
+                "Temperature (°C)",
+                min_value=0.0,
+                max_value=60.0,
+                value=25.0,
+                step=0.5
             )
 
-        st.markdown("</div>", unsafe_allow_html=True)
+            humidity = st.number_input(
+                "Humidity (%)",
+                min_value=0.0,
+                max_value=100.0,
+                value=60.0,
+                step=1.0
+            )
+
+            moisture = st.number_input(
+                "Soil Moisture",
+                min_value=0.0,
+                max_value=100.0,
+                value=40.0,
+                step=1.0
+            )
+
+            soil_type = st.selectbox(
+                "Soil Type",
+                soil_options
+            )
+
+            crop_type = st.selectbox(
+                "Crop Type",
+                crop_type_options
+            )
+
+        with col2:
+
+            nitrogen = st.number_input(
+                "Nitrogen (N)",
+                min_value=0,
+                max_value=200,
+                value=40
+            )
+
+            potassium = st.number_input(
+                "Potassium (K)",
+                min_value=0,
+                max_value=200,
+                value=40
+            )
+
+            phosphorous = st.number_input(
+                "Phosphorous (P)",
+                min_value=0,
+                max_value=200,
+                value=40
+            )
+
+        submitted = st.form_submit_button(
+            "Recommend Fertilizer",
+            use_container_width=True
+        )
 
     if submitted:
 
-        fertilizer_input = pd.DataFrame({
-            "Temperature": [temperature],
-            "Humidity": [humidity],
-            "Moisture": [moisture],
-            "Soil Type": [soil_type],
-            "Crop Type": [crop_type],
-            "Nitrogen": [nitrogen],
-            "Potassium": [potassium],
-            "Phosphorous": [phosphorous],
-        })
+        try:
 
-        prediction = fertilizer_model.predict(fertilizer_input)
+            input_data = pd.DataFrame([{
+                "Temperature": temperature,
+                "Humidity": humidity,
+                "Moisture": moisture,
+                "Soil Type": soil_type,
+                "Crop Type": crop_type,
+                "Nitrogen": nitrogen,
+                "Potassium": potassium,
+                "Phosphorous": phosphorous,
+            }])
 
-        st.markdown(
-            '<div class="result-heading">Prediction result</div>',
-            unsafe_allow_html=True,
-        )
+            prediction = fertilizer_model.predict(input_data)[0]
 
-        st.success("Fertilizer prediction completed.")
+            st.markdown("---")
 
-        result_col1, result_col2 = st.columns([1, 2], gap="large")
+            st.success("Fertilizer recommendation generated!")
 
-        with result_col1:
+            st.markdown(f"""
+            <div style="
+                background-color: #e8f2e6;
+                border: 1px solid #cbdcc8;
+                padding: 25px;
+                border-radius: 15px;
+                text-align: center;
+                margin-top: 15px;
+            ">
+                <div style="
+                    color: #55735a;
+                    font-size: 14px;
+                    font-weight: 700;
+                ">
+                    RECOMMENDED FERTILIZER
+                </div>
+                <div style="
+                    color: #173f35;
+                    font-size: 30px;
+                    font-weight: 800;
+                    margin-top: 10px;
+                ">
+                    {prediction}
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
 
-            st.metric(
-                label="Predicted Fertilizer",
-                value=str(prediction[0]),
+            st.caption(
+                "This recommendation is generated by a machine "
+                "learning model for educational purposes. "
+                "It is not a substitute for soil testing or "
+                "advice from an agricultural expert."
             )
+
+        except Exception as e:
+
+            st.error(f"Recommendation failed: {e}")
 
     
     
