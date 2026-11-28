@@ -102,32 +102,15 @@ Crop-Yield-Fertilizer-App/
 ├── requirements.txt
 └── README.md
 ```
+## Application Deployment
 
-## Running the Application Locally
+The application was developed and tested using Google Colab and deployed through Streamlit Community Cloud. The source code and required model files are maintained in the GitHub repository.
 
-1. Clone the repository:
+The deployed application can be accessed here:
 
-```bash
-git clone https://github.com/sadhiyasulthanask/Crop-Yield-Fertilizer-App.git
-```
+[Crop Yield Prediction and Fertilizer Analytics App](https://crop-yield-fertilizer-app.streamlit.app/)
 
-2. Open the project folder:
 
-```bash
-cd Crop-Yield-Fertilizer-App
-```
-
-3. Install the required packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Run the Streamlit application:
-
-```bash
-streamlit run app.py
-```
 
 ## Limitations
 
