@@ -447,7 +447,6 @@ def show_page_intro(kicker, heading, description):
 if page == "Home":
 
     show_hero(
-        "MACHINE LEARNING FOR AGRICULTURE",
         "A clearer view of your crop data.",
         "Explore crop yield estimates and fertilizer category predictions "
         "through one simple agricultural analytics application.",
@@ -457,7 +456,7 @@ if page == "Home":
         "EXPLORE THE TOOLS",
         "What would you like to analyse?",
         "Choose a module to enter the relevant agricultural details and "
-        "view a model-generated result.",
+        "view the result.",
     )
 
     col1, col2 = st.columns(2, gap="large")
