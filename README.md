@@ -133,6 +133,11 @@ B.Tech – Artificial Intelligence and Machine Learning
 RGUKT Srikakulam
 
 [GitHub Profile](https://github.com/sadhiyasulthanask)
+## Future Improvements
 
+- Test the models with more diverse datasets.
+- Improve model performance on unseen data.
+- Add more crop and fertilizer recommendations.
+- Improve the application based on user feedback.
 
 
