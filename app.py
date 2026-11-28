@@ -45,7 +45,6 @@ def load_models():
 
     return crop_model, crop_features, crop_options, fertilizer_model
 
-
 try:
     (
         crop_model,
@@ -675,10 +674,7 @@ elif page == "Crop Yield Prediction":
                     "AgriSense_Crop_Yield_Report.csv"
                 )
 
-                st.info(
-                    "This is a model-based estimate, not a guarantee "
-                    "of actual agricultural production."
-                )
+                
 
         except Exception as error:
 
@@ -849,12 +845,7 @@ elif page == "Fertilizer Recommendation":
                 "AgriSense_Fertilizer_Report.csv"
             )
 
-            st.warning(
-                "This is an educational machine learning prototype. "
-                "The fertilizer suggestion is not a validated "
-                "agricultural prescription. Use soil testing and "
-                "local agricultural expert guidance before applying fertilizer."
-            )
+            
 
         except Exception as error:
 
