@@ -282,7 +282,29 @@ div[data-testid="stForm"] {
 hr {
     border-color: #e1e5d8;
 }
+/* Make sidebar narrower */
+[data-testid="stSidebar"] {
+    min-width: 210px;
+    max-width: 210px;
+}
 
+/* Reduce sidebar padding */
+[data-testid="stSidebar"] > div:first-child {
+    padding: 1rem 0.8rem;
+}
+
+/* Make sidebar text compact */
+[data-testid="stSidebar"] .stRadio label {
+    font-size: 13px;
+}
+
+/* Reduce main content spacing */
+.block-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 1rem;
+    max-width: 1150px;
+}
 </style>
 """, unsafe_allow_html=True)
 
