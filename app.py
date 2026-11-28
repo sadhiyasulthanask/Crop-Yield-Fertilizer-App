@@ -352,9 +352,10 @@ if page == "Home":
 
         def go_to_crop():
     st.session_state.selected_page = "Crop Yield Prediction"
-
-
-st.button(
+    
+    
+    
+    st.button(
     "Open Crop Yield Prediction",
     key="crop_home",
     use_container_width=True,
@@ -377,6 +378,7 @@ st.button(
 
        def go_to_fertilizer():
     st.session_state.selected_page = "Fertilizer Recommendation"
+
 
 
 st.button(
