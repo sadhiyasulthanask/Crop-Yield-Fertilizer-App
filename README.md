@@ -111,7 +111,35 @@ The deployed application can be accessed here:
 
 [Crop Yield Prediction and Fertilizer Analytics App](https://crop-yield-fertilizer-app.streamlit.app/)
 
+## How to Run the Application Locally
 
+Follow these steps to run AgriSense on your local machine.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/sadhiyasulthanask/Crop-Yield-Fertilizer-App.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd Crop-Yield-Fertilizer-App
+```
+
+**3. Install the required dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**4. Run the Streamlit application**
+
+```bash
+streamlit run app.py
+```
+
+After executing the command, Streamlit will provide a local URL (usually `http://localhost:8501`) in your terminal. Open that URL in your web browser to access AgriSense.
 
 ## Limitations
 
