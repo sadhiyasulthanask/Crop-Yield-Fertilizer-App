@@ -89,9 +89,9 @@ After comparing the results, I saved the selected models using Joblib and integr
 - Google Colab
 - Git and GitHub
 
+## Project Structure
 
-Project Structure
-
+```text
 Crop-Yield-Fertilizer-App/
 │
 ├── app.py
@@ -101,8 +101,7 @@ Crop-Yield-Fertilizer-App/
 ├── fertilizer_model.pkl
 ├── requirements.txt
 └── README.md
-
-
+```
 
 ## Application Deployment
 
@@ -134,4 +133,6 @@ B.Tech – Artificial Intelligence and Machine Learning
 RGUKT Srikakulam
 
 [GitHub Profile](https://github.com/sadhiyasulthanask)
+
+
 
