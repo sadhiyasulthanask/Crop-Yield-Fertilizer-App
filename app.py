@@ -364,11 +364,6 @@ def make_download(data, filename):
     )
 
 
-
-# =========================================================
-# 5. SIDEBAR NAVIGATION
-# =========================================================
-
 PAGE_OPTIONS = {
     "🏠  Home": "Home",
     "🌾  Crop Yield Prediction": "Crop Yield Prediction",
@@ -377,12 +372,11 @@ PAGE_OPTIONS = {
 }
 
 with st.sidebar:
-
     st.markdown("""
-    <div class="brand">
-        <h2>🌿 AgriSense</h2>
-        <p>GROW SMARTER. FARM BETTER.</p>
-    </div>
+        <div class="brand">
+            <h2>🌿 AgriSense</h2>
+            <p>GROW SMARTER. FARM BETTER.</p>
+        </div>
     """, unsafe_allow_html=True)
 
     st.markdown("---")
@@ -390,16 +384,11 @@ with st.sidebar:
     selected_option = st.radio(
         "NAVIGATION",
         list(PAGE_OPTIONS.keys()),
-        index=0
+        index=0,
+        label_visibility="collapsed"
     )
 
     page = PAGE_OPTIONS[selected_option]
-
-    st.markdown("---")
-
-    st.caption("Smart Agriculture Platform")
-
-
 
 # =========================================================
 # 6. HOME PAGE
