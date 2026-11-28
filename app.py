@@ -22,309 +22,87 @@ st.set_page_config(
 # 2. Custom styling
 # ---------------------------------------------------------
 
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+/* Light sage green sidebar */
 
-    :root {
-        --forest: #173f35;
-        --forest-dark: #102f28;
-        --leaf: #6f9476;
-        --sage: #e8efe7;
-        --cream: #f7f8f3;
-        --ink: #24342e;
-        --muted: #68776f;
-        --line: #e2e8df;
-    }
+[data-testid="stSidebar"] {
+    background: #e8efe7;
+    border-right: 1px solid #d5e1d3;
+}
 
-    html, body, [class*="css"] {
-        font-family: 'DM Sans', sans-serif;
-        color: var(--ink);
-    }
+[data-testid="stSidebar"] * {
+    color: #173f35;
+}
 
-    .stApp {
-        background: var(--cream);
-    }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #526b58;
+}
 
-    [data-testid="stHeader"] {
-        background: transparent;
-    }
+/* Brand section */
 
-    [data-testid="stSidebar"] {
-        background: var(--forest-dark);
-        border-right: 1px solid rgba(255,255,255,0.08);
-    }
+.brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 5px 25px 5px;
+}
 
-    [data-testid="stSidebar"] * {
-        color: #f4f7f1;
-    }
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #173f35;
+    color: white;
+    font-size: 23px;
+}
 
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-        color: #d3dfd5;
-    }
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #173f35;
+}
 
-    [data-testid="stSidebar"] .stRadio label {
-        color: #f4f7f1;
-        font-weight: 500;
-    }
+.brand-caption {
+    color: #66816c;
+    font-size: 0.75rem;
+}
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] > label {
-        color: #b9cbbd;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
+/* Navigation */
 
-    .brand-mark {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        padding: 12px 4px 22px 4px;
-    }
+[data-testid="stSidebar"] [data-testid="stRadio"] > label {
+    color: #66816c;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
 
-    .brand-icon {
-        width: 42px;
-        height: 42px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 13px;
-        background: #dce9d9;
-        color: var(--forest);
-        font-size: 23px;
-    }
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 8px;
+}
 
-    .brand-name {
-        font-family: 'Manrope', sans-serif;
-        font-size: 1.13rem;
-        font-weight: 800;
-        line-height: 1.15;
-        color: #ffffff;
-    }
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
 
-    .brand-caption {
-        color: #b9cbbd;
-        font-size: 0.72rem;
-        margin-top: 3px;
-    }
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #dce8da;
+}
 
-    .sidebar-note {
-        margin-top: 28px;
-        padding: 14px;
-        border: 1px solid rgba(255,255,255,0.13);
-        border-radius: 13px;
-        color: #d3dfd5;
-        font-size: 0.78rem;
-        line-height: 1.55;
-        background: rgba(255,255,255,0.045);
-    }
+/* Selected navigation item */
 
-    .hero {
-        position: relative;
-        overflow: hidden;
-        padding: 34px 38px;
-        border-radius: 22px;
-        background: linear-gradient(115deg, #173f35 0%, #285d49 70%, #527b5d 100%);
-        color: white;
-        margin: 4px 0 26px 0;
-    }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #173f35;
+    color: white;
+}
 
-    .hero:after {
-        content: "✳";
-        position: absolute;
-        right: 34px;
-        top: -44px;
-        font-size: 220px;
-        line-height: 1;
-        color: rgba(255,255,255,0.07);
-        transform: rotate(18deg);
-    }
-
-    .hero-eyebrow {
-        color: #d5e6d5;
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        margin-bottom: 12px;
-    }
-
-    .hero h1 {
-        color: white;
-        font-family: 'Manrope', sans-serif;
-        font-size: clamp(1.8rem, 3.4vw, 2.65rem);
-        line-height: 1.15;
-        letter-spacing: -0.04em;
-        margin: 0 0 12px 0;
-        max-width: 680px;
-    }
-
-    .hero p {
-        color: #e0ebe0;
-        font-size: 1rem;
-        line-height: 1.65;
-        margin: 0;
-        max-width: 650px;
-    }
-
-    .section-kicker {
-        color: #66816c;
-        font-size: 0.74rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-bottom: 6px;
-    }
-
-    .section-heading {
-        font-family: 'Manrope', sans-serif;
-        color: var(--forest);
-        font-size: 1.55rem;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        margin: 0 0 6px 0;
-    }
-
-    .section-description {
-        color: var(--muted);
-        margin: 0 0 20px 0;
-        line-height: 1.6;
-    }
-
-    .feature-card {
-        height: 100%;
-        padding: 23px;
-        border: 1px solid var(--line);
-        border-radius: 17px;
-        background: #ffffff;
-        box-shadow: 0 5px 18px rgba(30, 58, 43, 0.035);
-    }
-
-    .feature-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
-        background: var(--sage);
-        font-size: 23px;
-        margin-bottom: 17px;
-    }
-
-    .feature-card h3 {
-        color: var(--forest);
-        font-family: 'Manrope', sans-serif;
-        font-size: 1.08rem;
-        margin: 0 0 8px 0;
-    }
-
-    .feature-card p {
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.6;
-        margin: 0;
-    }
-
-    .info-strip {
-        padding: 16px 19px;
-        border-left: 4px solid #7d9d78;
-        border-radius: 9px;
-        background: #edf2e9;
-        color: #465c4c;
-        font-size: 0.88rem;
-        line-height: 1.6;
-        margin-top: 22px;
-    }
-
-    .form-shell {
-        padding: 22px 24px 12px 24px;
-        border: 1px solid var(--line);
-        border-radius: 17px;
-        background: #ffffff;
-        box-shadow: 0 5px 18px rgba(30, 58, 43, 0.035);
-    }
-
-    .form-label {
-        color: var(--forest);
-        font-family: 'Manrope', sans-serif;
-        font-size: 0.98rem;
-        font-weight: 700;
-        margin: 0 0 14px 0;
-    }
-
-    div[data-testid="stFormSubmitButton"] button,
-    div[data-testid="stButton"] button {
-        background: var(--forest);
-        color: white;
-        border: 1px solid var(--forest);
-        border-radius: 10px;
-        font-weight: 700;
-        min-height: 43px;
-        transition: all 0.18s ease;
-    }
-
-    div[data-testid="stFormSubmitButton"] button:hover,
-    div[data-testid="stButton"] button:hover {
-        background: #285d49;
-        border-color: #285d49;
-        color: white;
-        transform: translateY(-1px);
-    }
-
-    div[data-testid="stMetric"] {
-        padding: 19px 21px;
-        border: 1px solid #dce7da;
-        border-radius: 15px;
-        background: #f0f5ed;
-    }
-
-    div[data-testid="stMetricLabel"] {
-        color: #526b58;
-        font-weight: 600;
-    }
-
-    div[data-testid="stMetricValue"] {
-        color: var(--forest);
-        font-family: 'Manrope', sans-serif;
-        font-weight: 800;
-    }
-
-    .result-heading {
-        color: var(--forest);
-        font-family: 'Manrope', sans-serif;
-        font-size: 1.15rem;
-        font-weight: 800;
-        margin: 22px 0 10px 0;
-    }
-
-    .footer {
-        border-top: 1px solid var(--line);
-        margin-top: 42px;
-        padding: 17px 0 8px 0;
-        color: #849087;
-        font-size: 0.77rem;
-        text-align: center;
-    }
-
-    @media (max-width: 700px) {
-        .hero {
-            padding: 26px 23px;
-        }
-        .hero:after {
-            right: -20px;
-            font-size: 150px;
-        }
-        .form-shell {
-            padding: 17px 15px 8px 15px;
-        }
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) * {
+    color: white;
+}
 
 
 # ---------------------------------------------------------
@@ -362,17 +140,6 @@ crop_model, crop_features, crop_options, fertilizer_model = load_models()
 # 4. Sidebar navigation
 # ---------------------------------------------------------
 
-PAGES = [
-    "Home",
-    "Crop Yield Prediction",
-    "Fertilizer Recommendation",
-]
-
-
-def go_to_page(destination):
-    st.session_state.selected_page = destination
-
-
 with st.sidebar:
 
     st.markdown(
@@ -381,7 +148,7 @@ with st.sidebar:
             <div class="brand-icon">🌱</div>
             <div>
                 <div class="brand-name">AgriSense</div>
-                <div class="brand-caption">Agricultural analytics</div>
+                <div class="brand-caption">Agricultural Analytics</div>
             </div>
         </div>
         """,
@@ -389,9 +156,12 @@ with st.sidebar:
     )
 
     st.markdown(
-        "<div style='color:#b9cbbd;font-size:.74rem;font-weight:700;"
-        "letter-spacing:.12em;text-transform:uppercase;margin:8px 0 10px;'>"
-        "WORKSPACE</div>",
+        """
+        <div style="
+            border-top: 1px solid #d5e1d3;
+            margin-bottom: 20px;
+        "></div>
+        """,
         unsafe_allow_html=True,
     )
 
@@ -399,10 +169,10 @@ with st.sidebar:
         st.session_state.selected_page = "Home"
 
     page = st.radio(
-        "Navigate",
+        "Navigation",
         PAGES,
         key="selected_page",
-        label_visibility="collapsed",
+        label_visibility="visible",
     )
 
     
