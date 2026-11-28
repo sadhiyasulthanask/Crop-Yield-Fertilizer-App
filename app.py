@@ -142,7 +142,7 @@ crop_model, crop_features, crop_options, fertilizer_model = load_models()
 # ---------------------------------------------------------
 # 4. Sidebar navigation
 # ---------------------------------------------------------
-
+PAGES = ["Home", "Crop Yield Prediction", "Fertilizer Recommendation"]
 with st.sidebar:
 
     st.markdown(
