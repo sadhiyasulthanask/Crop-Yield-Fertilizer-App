@@ -350,13 +350,16 @@ if page == "Home":
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button(
-            "Open Crop Yield Prediction",
-            key="crop_home",
-            use_container_width=True
-        ):
-            st.session_state.selected_page = "Crop Yield Prediction"
-            st.rerun()
+        def go_to_crop():
+    st.session_state.selected_page = "Crop Yield Prediction"
+
+
+st.button(
+    "Open Crop Yield Prediction",
+    key="crop_home",
+    use_container_width=True,
+    on_click=go_to_crop
+)
 
     with col2:
 
@@ -372,13 +375,16 @@ if page == "Home":
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button(
-            "Open Fertilizer Recommendation",
-            key="fertilizer_home",
-            use_container_width=True
-        ):
-            st.session_state.selected_page = "Fertilizer Recommendation"
-            st.rerun()
+       def go_to_fertilizer():
+    st.session_state.selected_page = "Fertilizer Recommendation"
+
+
+st.button(
+    "Open Fertilizer Recommendation",
+    key="fertilizer_home",
+    use_container_width=True,
+    on_click=go_to_fertilizer
+)
 
     st.markdown("""
     <div style="
