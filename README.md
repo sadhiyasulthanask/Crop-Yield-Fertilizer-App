@@ -89,7 +89,8 @@ After comparing the results, I saved the selected models using Joblib and integr
 - Google Colab
 - Git and GitHub
 
-## Project Structure
+
+Project Structure
 
 Crop-Yield-Fertilizer-App/
 │
@@ -100,6 +101,9 @@ Crop-Yield-Fertilizer-App/
 ├── fertilizer_model.pkl
 ├── requirements.txt
 └── README.md
+
+
+
 ## Application Deployment
 
 The application was developed and tested using Google Colab and deployed through Streamlit Community Cloud. The source code and required model files are maintained in the GitHub repository.
