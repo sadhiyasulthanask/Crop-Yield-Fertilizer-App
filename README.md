@@ -147,12 +147,7 @@ After executing the command, Streamlit will provide a local URL (usually `http:/
 - The fertilizer dataset contains only 99 records, so its predictions should be treated as outputs of an academic prototype rather than scientifically validated fertilizer prescriptions.
 - Actual fertilizer selection should be based on proper soil testing and advice from agricultural experts.
 
-## Future Improvements
 
-- Use larger and more diverse agricultural datasets.
-- Improve model performance on unseen locations.
-- Add more crop and soil-related features.
-- Test the application with additional real-world data.
 
 ## Author
 
