@@ -906,40 +906,22 @@ elif page == "About the Models":
         "of prediction performance for every country or situation."
     )
 
-    st.markdown("---")
+    
+st.markdown("""
+### Fertilizer Recommendation Model
 
-    section_heading("Fertilizer recommendation")
+- **Algorithm:** Decision Tree Classifier
+- **Dataset Size:** 10,000 records
+- **Input Features:** 19
+- **Output Classes:** 7 fertilizer categories
+- **Accuracy:** 87.30%
+- **Macro F1-Score:** 73.45%
 
-    st.markdown("""
-    <div class="info-card">
-        <h3>🧪 Fertilizer Dataset</h3>
-        <p>
-            The fertilizer dataset contains soil and environmental
-            measurements such as temperature, humidity, moisture,
-            soil type, crop type and NPK nutrient values.
-        </p>
-        <p>
-            Random Forest, Decision Tree and K-Nearest Neighbors
-            were compared. The Decision Tree model was selected
-            based on the evaluation results.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+The model analyzes soil properties, crop information,
+environmental conditions, and previous-season details
+to predict a fertilizer category.
+""")
 
-    st.write("")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.metric("Decision Tree accuracy", "98%")
-
-    with col2:
-        st.metric("Macro F1-score", "96.95%")
-
-    st.caption(
-        "The fertilizer dataset is small, so these evaluation "
-        "results should be interpreted with caution."
-    )
 
     st.markdown("---")
 
