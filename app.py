@@ -698,100 +698,127 @@ elif page == "Fertilizer Recommendation":
 
     section_heading(
         "Soil and crop information",
-        "Enter the available measurements below."
+        "Provide the details below."
     )
-
-    try:
-        preprocessor = fertilizer_model.named_steps["preprocessor"]
-        encoder = preprocessor.named_transformers_["cat"]
-
-        soil_options = list(encoder.categories_[0])
-        crop_type_options = list(encoder.categories_[1])
-
-    except Exception as error:
-        st.error(
-            "Unable to read fertilizer categories from the trained model."
-        )
-        st.code(str(error))
-        st.stop()
 
     with st.form("fertilizer_prediction_form"):
 
         col1, col2 = st.columns(2)
 
         with col1:
-            temperature = st.number_input(
-                "Temperature (°C)",
-                min_value=0.0,
-                max_value=60.0,
-                value=25.0,
-                step=0.5
-            )
-
-            humidity = st.number_input(
-                "Humidity (%)",
-                min_value=0.0,
-                max_value=100.0,
-                value=60.0,
-                step=1.0
-            )
-
-            moisture = st.number_input(
-                "Soil moisture",
-                min_value=0.0,
-                max_value=100.0,
-                value=40.0,
-                step=1.0
-            )
-
             soil_type = st.selectbox(
-                "Soil type",
-                soil_options
+                "Soil Type",
+                ["Clay", "Loamy", "Sandy", "Silt"]
             )
 
-            crop_type = st.selectbox(
-                "Crop type",
-                crop_type_options
+            soil_ph = st.number_input(
+                "Soil pH", value=6.5
             )
 
-        with col2:
+            soil_moisture = st.number_input(
+                "Soil Moisture", value=35.0
+            )
+
+            organic_carbon = st.number_input(
+                "Organic Carbon", value=0.85
+            )
+
+            ec = st.number_input(
+                "Electrical Conductivity", value=1.5
+            )
+
             nitrogen = st.number_input(
-                "Nitrogen (N)",
-                min_value=0,
-                max_value=200,
-                value=40
+                "Nitrogen Level", value=50
+            )
+
+            phosphorus = st.number_input(
+                "Phosphorus Level", value=50
             )
 
             potassium = st.number_input(
-                "Potassium (K)",
-                min_value=0,
-                max_value=200,
-                value=40
+                "Potassium Level", value=50
             )
 
-            phosphorous = st.number_input(
-                "Phosphorous (P)",
-                min_value=0,
-                max_value=200,
-                value=40
+            temperature = st.number_input(
+                "Temperature", value=25.0
+            )
+
+            humidity = st.number_input(
+                "Humidity", value=60.0
+            )
+
+        with col2:
+            rainfall = st.number_input(
+                "Rainfall", value=1500.0
+            )
+
+            crop_type = st.selectbox(
+                "Crop Type",
+                ["Cotton", "Maize", "Potato", "Rice",
+                 "Sugarcane", "Tomato", "Wheat"]
+            )
+
+            growth_stage = st.selectbox(
+                "Crop Growth Stage",
+                ["Flowering", "Harvest", "Sowing", "Vegetative"]
+            )
+
+            season = st.selectbox(
+                "Season",
+                ["Kharif", "Rabi", "Zaid"]
+            )
+
+            irrigation = st.selectbox(
+                "Irrigation Type",
+                ["Canal", "Drip", "Rainfed", "Sprinkler"]
+            )
+
+            previous_crop = st.selectbox(
+                "Previous Crop",
+                ["Cotton", "Maize", "Potato", "Rice",
+                 "Sugarcane", "Tomato", "Wheat"]
+            )
+
+            region = st.selectbox(
+                "Region",
+                ["Central", "East", "North", "South", "West"]
+            )
+
+            fertilizer_used = st.number_input(
+                "Fertilizer Used Last Season", value=175.0
+            )
+
+            previous_yield = st.number_input(
+                "Yield Last Season", value=4.5
             )
 
         submitted = st.form_submit_button(
-            "🧪 Get Fertilizer Recommendation",
+            "Get Fertilizer Recommendation",
             use_container_width=True
         )
 
     if submitted:
         try:
             input_data = pd.DataFrame([{
+                "Soil_Type": soil_type,
+                "Soil_pH": soil_ph,
+                "Soil_Moisture": soil_moisture,
+                "Organic_Carbon": organic_carbon,
+                "Electrical_Conductivity": ec,
+                "Nitrogen_Level": nitrogen,
+                "Phosphorus_Level": phosphorus,
+                "Potassium_Level": potassium,
                 "Temperature": temperature,
                 "Humidity": humidity,
-                "Moisture": moisture,
-                "Soil Type": soil_type,
-                "Crop Type": crop_type,
-                "Nitrogen": nitrogen,
-                "Potassium": potassium,
-                "Phosphorous": phosphorous
+                "Rainfall": rainfall,
+                "Crop_Type": crop_type,
+                "Crop_Growth_Stage": growth_stage,
+                "Season": season,
+                "Irrigation_Type": irrigation,
+                "Previous_Crop": previous_crop,
+                "Region": region,
+                "Fertilizer_Used_Last_Season": fertilizer_used,
+                "Yield_Last_Season": previous_yield
             }])
 
             prediction = fertilizer_model.predict(input_data)[0]
@@ -811,31 +838,19 @@ elif page == "Fertilizer Recommendation":
             </div>
             """, unsafe_allow_html=True)
 
+            summary = input_data.copy()
+            summary["Recommended Fertilizer"] = prediction
+
             section_heading("Input summary")
 
-            summary = {
-                "Temperature (°C)": temperature,
-                "Humidity (%)": humidity,
-                "Moisture": moisture,
-                "Soil type": soil_type,
-                "Crop type": crop_type,
-                "Nitrogen": nitrogen,
-                "Potassium": potassium,
-                "Phosphorous": phosphorous,
-                "Predicted fertilizer": str(prediction)
-            }
-
             st.dataframe(
-                pd.DataFrame(
-                    list(summary.items()),
-                    columns=["Input", "Value"]
-                ),
+                summary,
                 hide_index=True,
                 use_container_width=True
             )
 
             make_download(
-                summary,
+                summary.iloc[0].to_dict(),
                 "AgriSense_Fertilizer_Report.csv"
             )
 
